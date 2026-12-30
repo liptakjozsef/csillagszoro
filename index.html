@@ -43,6 +43,15 @@ h1 {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
 }
 
+.uj-kep {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
 #Ajka {
   font-size: 22px;
   font-weight: bold;
@@ -70,6 +79,21 @@ h1 {
   pointer-events: none;
   user-select: none;
   z-index: 60;
+}
+
+#musicButton {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 9999;
+  background: linear-gradient(45deg,#ffb347,#ffcc33);
+  color: #222;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
 }
 
 #sparkleButton {
@@ -104,13 +128,30 @@ h1 {
 <p class="uj-evi-szoveg">Egészségben, békében és örömökben gazdag boldog új esztendőt kívánunk!</p>
 
 <img class="fo-kep" src="boroshordo.png" alt="Újévi boroshordó">
-
 <div id="Ajka">--:--:--</div>
 
+<img class="uj-kep" src="cica.jpeg" alt="Új kép">
+
+<audio id="bgMusic" src="zene.mpeg" loop></audio>
+<button id="musicButton">Zene indítása 🎵</button>
 <button id="sparkleButton">Gyújtsd meg a csillagszórót ✨</button>
 <canvas id="sparkleCanvas"></canvas>
 
 <script>
+const bgMusic = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicButton');
+
+musicBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (bgMusic.paused) {
+    bgMusic.play();
+    musicBtn.textContent = "Zene szüneteltetése ⏸️";
+  } else {
+    bgMusic.pause();
+    musicBtn.textContent = "Zene indítása 🎵";
+  }
+});
+
 function ajkaClock() {
   const date = new Date(); 
   let hours = date.getHours();
@@ -128,7 +169,6 @@ function ajkaClock() {
   setTimeout(ajkaClock, 1000);
 }
 ajkaClock();
-
 function createSnowflake() {
   const snowflake = document.createElement("div");
   snowflake.classList.add("snowflake");
@@ -287,15 +327,16 @@ createLights();
   let emitterX = window.innerWidth - 100;
   let emitterY = window.innerHeight - 120;
 
-  btn.addEventListener('click', () => {
+    btn.addEventListener('click', () => {
     const rect = btn.getBoundingClientRect();
     emitterX = rect.left + rect.width/2;
     emitterY = rect.top + rect.height/2 - 10;
     startSparkle();
   });
 
+
   document.addEventListener('click', (e) => {
-    if (e.target === btn) return;
+    if (e.target === btn || e.target === musicBtn) return;
     emitterX = e.clientX;
     emitterY = e.clientY;
     startSparkle();
@@ -347,4 +388,5 @@ createLights();
 
 </body>
 </html>
+
 
