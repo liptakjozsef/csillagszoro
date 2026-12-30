@@ -124,7 +124,7 @@ h1 {
 </head>
 <body>
 
-<h1>🎄 Boldog Új Évet! 🥂🎄</h1>
+<h1 id="focim">🎄 Boldog Új Évet! 🥂🎄</h1>
 <p class="uj-evi-szoveg">Egészségben, békében és örömökben gazdag boldog új esztendőt kívánunk!</p>
 
 <img class="fo-kep" src="boroshordo.png" alt="Újévi boroshordó">
@@ -138,8 +138,17 @@ h1 {
 <canvas id="sparkleCanvas"></canvas>
 
 <script>
+const parameterek = new URLSearchParams(window.location.search);
+const kinek = parameterek.get('kinek');
+const laciMod = (kinek && kinek.toLowerCase() === 'laci');
+
 const bgMusic = document.getElementById('bgMusic');
 const musicBtn = document.getElementById('musicButton');
+
+if (laciMod) {
+  document.getElementById('focim').textContent = "🎄 Boldog Új Évet, Laci! 🥂🎄";
+  musicBtn.style.display = "none";
+}
 
 musicBtn.addEventListener('click', (e) => {
   e.stopPropagation();
@@ -151,7 +160,6 @@ musicBtn.addEventListener('click', (e) => {
     musicBtn.textContent = "Zene indítása 🎵";
   }
 });
-
 function ajkaClock() {
   const date = new Date(); 
   let hours = date.getHours();
@@ -169,6 +177,7 @@ function ajkaClock() {
   setTimeout(ajkaClock, 1000);
 }
 ajkaClock();
+
 function createSnowflake() {
   const snowflake = document.createElement("div");
   snowflake.classList.add("snowflake");
@@ -226,10 +235,12 @@ function createMatuaBottle() {
   fall();
 }
 
-createMatuaBottle();
-setTimeout(createMatuaBottle, 500);
-setTimeout(createMatuaBottle, 1000);
-setInterval(createMatuaBottle, 1500);
+if (!laciMod) {
+  createMatuaBottle();
+  setTimeout(createMatuaBottle, 500);
+  setTimeout(createMatuaBottle, 1000);
+  setInterval(createMatuaBottle, 1500);
+}
 
 function createLights() {
   const lightsContainer = document.createElement("div");
@@ -327,13 +338,12 @@ createLights();
   let emitterX = window.innerWidth - 100;
   let emitterY = window.innerHeight - 120;
 
-    btn.addEventListener('click', () => {
+  btn.addEventListener('click', () => {
     const rect = btn.getBoundingClientRect();
     emitterX = rect.left + rect.width/2;
     emitterY = rect.top + rect.height/2 - 10;
     startSparkle();
   });
-
 
   document.addEventListener('click', (e) => {
     if (e.target === btn || e.target === musicBtn) return;
@@ -388,5 +398,4 @@ createLights();
 
 </body>
 </html>
-
 
